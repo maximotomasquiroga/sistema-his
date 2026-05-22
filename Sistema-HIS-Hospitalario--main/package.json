@@ -1,0 +1,56 @@
+{
+  "name": "proyectofinalwebii",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "dev": "tsnd --respawn --clear --watch \"**/*.pug\" src/app.ts",
+    "dev:debug": "tsnd --respawn --clear --watch \"src/**/*.pug\" --inspect=9229 src/app.ts",
+    "build": "npx tsc",
+    "start": "node dist/app.js",
+    "start:dev": "nodemon --watch \"**/*.ts\" --watch \"**/*.pug\" --exec \"ts-node src/app.ts\""
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/MaxIIIDev/ProyectoFinalWebII.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/MaxIIIDev/ProyectoFinalWebII/issues"
+  },
+  "homepage": "https://github.com/MaxIIIDev/ProyectoFinalWebII#readme",
+  "devDependencies": {
+    "@types/node": "^22.15.24",
+    "@types/sequelize": "^4.28.20",
+    "@types/validator": "^13.15.0",
+    "browser-sync": "^3.0.4",
+    "nodemon": "^3.1.10",
+    "prettier": "^3.5.3",
+    "rimraf": "^6.0.1",
+    "ts-node": "^10.9.2",
+    "ts-node-dev": "^2.0.0"
+  },
+  "dependencies": {
+    "@types/bcrypt": "^5.0.2",
+    "@types/express": "^5.0.1",
+    "@types/express-session": "^1.18.1",
+    "@types/pdfkit": "^0.17.1",
+    "bcrypt": "^6.0.0",
+    "bootstrap": "^5.3.5",
+    "bootstrap-icons": "^1.11.3",
+    "dotenv": "^16.5.0",
+    "express": "^5.1.0",
+    "express-session": "^1.18.1",
+    "morgan": "^1.10.0",
+    "mysql2": "^3.14.1",
+    "pdfkit": "^0.17.1",
+    "pug": "^3.0.3",
+    "reflect-metadata": "^0.2.2",
+    "sequelize": "^6.37.7",
+    "sequelize-auto": "^0.8.8",
+    "sequelize-typescript": "^2.1.6",
+    "typescript": "^5.8.3"
+  }
+}

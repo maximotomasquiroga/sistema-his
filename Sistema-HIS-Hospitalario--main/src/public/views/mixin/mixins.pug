@@ -1,0 +1,128 @@
+mixin agregarAlasDesdeDb(alas)
+    for ala of alas 
+        option(value=ala.nombre)  #{ala.nombre}
+
+mixin agregarMotivosDesdeDb(motivos)
+    for motivo of motivos
+        option(
+            value=motivo.dataValues.id_motivo_de_Internacion
+        ) #{motivo.dataValues.motivo}
+mixin agregarMotivosDesdeDbActualizarAdmision(motivos,admision)
+    for motivo of motivos
+        option(
+            value=motivo.dataValues.id_motivo_de_Internacion selected=(motivo.dataValues.id_motivo_de_Internacion === admision.id_motivo_de_Internacion)
+        ) #{motivo.dataValues.motivo}
+
+mixin agregarHabitacionSeleccionada(nombre_ala,nro_habitacion,id_Paciente)
+    .d-flex.flex-column.gap-3.mb-4
+          .info-box.p-3
+            h4.text-muted Ala
+            if(nombre_ala != undefined)
+                h2.fw-bold #{nombre_ala}
+            else 
+                h2.fw-bold 
+          .info-box.p-3
+            h4.text-muted Habitación
+            if(nro_habitacion != undefined)
+                h2.fw-bold #{nro_habitacion}
+            else 
+                h2.fw-bold
+            .info-box.p-3
+            h4.text-muted ID PACIENTE
+                h2.fw-bold #{id_Paciente}
+mixin agregarMutualesDesdeDb(mutuales)
+    for mutual of mutuales
+        option(value=mutual.dataValues.id_mutual
+        ) #{mutual.dataValues.nombre}
+mixin agregarCategoriasDesdeDb(categorias)
+    for categoria of categorias
+        option(value=categoria.dataValues.id_Categoria_Seguro
+        ) #{categoria.dataValues.nombre}           
+
+mixin agregarMutualesYSeleccionar(mutuales,seguroMedico)
+    for mutual of mutuales
+        option(value=mutual.dataValues.id_mutual, selected=(seguroMedico.mutual.dataValues.id_mutual === mutual.dataValues.id_mutual)
+        ) #{mutual.dataValues.nombre}
+
+mixin agregarCategoriasYSeleccionar(categorias,seguroMedico)
+    for categoria of categorias
+        option(value=categoria.dataValues.id_Categoria_Seguro, selected=(seguroMedico.categoria_seguro.dataValues.id_Categoria_Seguro === categoria.dataValues.id_Categoria_Seguro)
+        ) #{categoria.dataValues.nombre}           
+
+
+mixin cargarPrioridadDeAtencion(prioridades)
+    for prioridad of prioridades 
+        option(value= prioridad.dataValues.id_prioridad_de_atencion)  #{prioridad.dataValues.prioridad}
+mixin cargarPrioridadDeAtencionActualizarAdmision(prioridades,admision)
+    for prioridad of prioridades 
+        option(value= prioridad.dataValues.id_prioridad_de_atencion selected=(prioridad.dataValues.id_prioridad_de_atencion === admision.id_prioridad_de_atencion))  #{prioridad.dataValues.prioridad}
+
+
+mixin cargarTiposDeAdmision(tiposDeAdmision)
+    for tipoDeAdmision of tiposDeAdmision
+        option(value= tipoDeAdmision.dataValues.id_tipo_de_admision) #{tipoDeAdmision.dataValues.tipo}
+
+mixin cargarTiposDeAdmisionActualizar(tiposDeAdmision,admision)
+    for tipoDeAdmision of tiposDeAdmision
+        option(value= tipoDeAdmision.dataValues.id_tipo_de_admision selected=(tipoDeAdmision.dataValues.id_tipo_de_admision === admision.id_tipo_de_admision)) #{tipoDeAdmision.dataValues.tipo}
+
+
+mixin cargarUnidad(alas)
+    for ala of alas 
+        option(value= ala.nombre) #{ala.unidad}
+mixin cargarUnidadVistaActualizarAdmision(alas, restosAdmision)
+    
+    for ala of alas 
+        option(value= ala.nombre selected=(ala.nombre == restosAdmision)) #{ala.unidad}
+mixin cargarMedicosDesdeDb(medicos)
+    for medico of medicos 
+        option(value = medico.dataValues.id_Medico) #{medico.dataValues.nombre} #{medico.dataValues.apellido} - Especialidad: #{medico.dataValues.especialidad.dataValues.nombre}
+mixin cargarHorarios(horarios)
+    for horario of horarios 
+        option( value = horario.dataValues.id_horario_turno) #{horario.dataValues.hora}  
+       
+mixin cargarMedicosYSeleccionarDesdeDb(medicos, actual)
+    for medico of medicos 
+        option(value = medico.dataValues.id_Medico, selected=(medico.dataValues.id_Medico == actual.dataValues.medico.dataValues.id_Medico)) #{medico.dataValues.nombre} #{medico.dataValues.apellido} - Especialidad: #{medico.dataValues.especialidad.dataValues.nombre}
+mixin cargarHorariosYSeleccionar(horarios, actual)
+    for horario of horarios 
+        option( value = horario.dataValues.id_horario_turno, selected=(horario.dataValues.id_horario_turno == actual.dataValues.id_horario_turno)) #{horario.dataValues.hora}  
+
+mixin cargarNombresDeAlergia(nombresDeAlergias)
+    for nombreDeAlergia of nombresDeAlergias 
+        option(value=nombreDeAlergia.dataValues.id_nombre_alergia) #{nombreDeAlergia.dataValues.nombre}
+mixin cargarNombresDeAlergiaYSeleccionar(nombresDeAlergias, alergiaActual)
+    for nombreDeAlergia of nombresDeAlergias
+        option(value=nombreDeAlergia.dataValues.id_nombre_alergia, selected=(nombreDeAlergia.dataValues.id_nombre_alergia === alergiaActual.id_nombre_alergia)) #{nombreDeAlergia.dataValues.nombre}
+mixin cargarMedicamentos(medicamentos,medicamentoActual)
+    for medicamento of medicamentos 
+        option(value=medicamento.dataValues.id_Medicamento selected=((medicamentoActual) && medicamentoActual.dataValues.id_medicamento == medicamento.dataValues.id_Medicamento)) #{medicamento.dataValues.nombre}
+mixin cargarMedicamentosMismoNombre(medicamentos,medicamentoActual)
+    for medicamento of medicamentos 
+        option(value=medicamento.dataValues.id_Medicamento selected=((medicamentoActual) && medicamentoActual.dataValues.id_Medicamento == medicamento.dataValues.id_Medicamento)) #{medicamento.dataValues.nombre}
+
+mixin cargarTiposDeTratamiento(tiposDeTratamiento,tipoDeTratamientoActual)
+    for tipoDeTratamiento of tiposDeTratamiento
+        option(value=tipoDeTratamiento.dataValues.id_Tipo_De_Tratamiento ,selected=((tipoDeTratamientoActual) && tipoDeTratamientoActual.dataValues.id_tipo_de_tratamiento == tipoDeTratamiento.dataValues.id_Tipo_De_Tratamiento)) #{tipoDeTratamiento.dataValues.nombre}
+
+mixin cargarLazos(lazos,lazoActual)
+    for lazo of lazos
+        option(value=lazo.dataValues.id_Lazo_Familiar selected=((lazoActual) && lazoActual.dataValues.id_Lazo_Familiar == lazo.dataValues.id_Lazo_Familiar)) #{lazo.dataValues.lazo}
+        
+mixin cargarNombresCirugias(nombreCirugias, cirugiaActual)
+    for nombreCirugia of nombreCirugias
+        option(value=nombreCirugia.dataValues.id_nombre_cirugia selected=((cirugiaActual) && cirugiaActual.dataValues.id_nombre_cirugia == nombreCirugia.dataValues.id_nombre_cirugia)) #{nombreCirugia.dataValues.nombre}
+mixin cargarMedicos(medicos, cirugiaActual)
+    for medico of medicos 
+        option(value = medico.dataValues.id_Medico selected=((cirugiaActual) && cirugiaActual.dataValues.id_medico == medico.dataValues.id_Medico)) #{medico.dataValues.nombre} #{medico.dataValues.apellido} - Especialidad: #{medico.dataValues.especialidad.dataValues.nombre}
+
+mixin cargarNombresSintomas(nombresSintomas,id_nombre_sintoma_actual)
+    for nombreSintoma of nombresSintomas
+        option(value=nombreSintoma.dataValues.id_Nombre_Sintoma selected=((id_nombre_sintoma_actual) && id_nombre_sintoma_actual == nombreSintoma.dataValues.id_Nombre_Sintoma)) #{nombreSintoma.dataValues.nombre}
+
+mixin cargarTiposDeDiagnostico(tiposDeDiagnostico, tipoDeDiagnosticoActual)
+    for tipoDeDiagnostico of tiposDeDiagnostico
+        option(value=tipoDeDiagnostico.dataValues.id_tipo_de_diagnostico selected=((tipoDeDiagnosticoActual) && tipoDeDiagnosticoActual == tipoDeDiagnostico.dataValues.id_tipo_de_diagnostico)) #{tipoDeDiagnostico.dataValues.nombre}
+mixin cargarNombreDePruebaDiagnostica(nombresDePruebasDiagnosticas, nombreDePruebaDiagnosticaActual)
+    for nombreDePruebaDiagnostica of nombresDePruebasDiagnosticas
+        option(value=nombreDePruebaDiagnostica.dataValues.id_nombre_prueba_diagnostica selected=((nombreDePruebaDiagnosticaActual) && nombreDePruebaDiagnosticaActual == nombreDePruebaDiagnostica.dataValues.id_nombre_prueba_diagnostica)) #{nombreDePruebaDiagnostica.dataValues.nombre}
